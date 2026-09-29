@@ -50,21 +50,25 @@
         if (!lightbox) return;
         lightbox.parentNode.removeChild(lightbox);
         lightbox = null;
+        document.body.classList.remove('lightbox-open');
     }
 
     document.addEventListener('click', function (event) {
         var image = event.target;
         if (!image.matches || !image.matches('article .post-body img')) return;
+        if (lightbox) return;
         event.preventDefault();
         lightbox = document.createElement('div');
         lightbox.className = 'image-lightbox';
         lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
         lightbox.setAttribute('aria-label', '查看大图，点击任意位置关闭');
         var largeImage = document.createElement('img');
         largeImage.src = image.currentSrc || image.src;
         largeImage.alt = image.alt || '';
         lightbox.appendChild(largeImage);
         lightbox.addEventListener('click', closeLightbox);
+        document.body.classList.add('lightbox-open');
         document.body.appendChild(lightbox);
     });
 
@@ -74,26 +78,33 @@
 
     var copyButton = document.querySelector('.post-copy-link');
     if (copyButton) {
+        var copyLabel = copyButton.innerHTML;
+        var copyTimer;
         copyButton.addEventListener('click', function () {
             var link = copyButton.getAttribute('data-link') || window.location.href;
             var done = function () {
-                var original = copyButton.innerHTML;
                 copyButton.innerHTML = '<i class="fa fa-check"></i> 已复制';
-                setTimeout(function () { copyButton.innerHTML = original; }, 1800);
+                clearTimeout(copyTimer);
+                copyTimer = setTimeout(function () { copyButton.innerHTML = copyLabel; }, 1800);
+            };
+            var fallback = function () {
+                var helper = document.createElement('textarea');
+                helper.value = link;
+                helper.setAttribute('readonly', '');
+                helper.style.position = 'fixed';
+                helper.style.opacity = '0';
+                document.body.appendChild(helper);
+                helper.select();
+                var copied = false;
+                try { copied = document.execCommand('copy'); } catch (error) { copied = false; }
+                document.body.removeChild(helper);
+                if (copied) done();
             };
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(link).then(done);
+                navigator.clipboard.writeText(link).then(done, fallback);
                 return;
             }
-            var helper = document.createElement('textarea');
-            helper.value = link;
-            helper.style.position = 'fixed';
-            helper.style.opacity = '0';
-            document.body.appendChild(helper);
-            helper.select();
-            document.execCommand('copy');
-            document.body.removeChild(helper);
-            done();
+            fallback();
         });
     }
 })();

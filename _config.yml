@@ -3,7 +3,7 @@ title: F9O1OvO
 SEOTitle: F9O1's blog
 header-img: img-post/微信图片_20241231170717.jpg
 email: 572399678@qq.com
-description: "失败总是贯彻始终"
+description: "失败总是贯穿始终"
 keyword: "无"
 url: "https://f9o1ovo.github.io"     # your host, for absolute URL
 baseurl: ""      # for example, '/blog' if your blog hosted on 'host/blog'
@@ -11,7 +11,7 @@ github_repo: "https://github.com/F9O1OvO/f9o1ovo.github.io" # you code repositor
 
 # Sidebar settings
 sidebar: true                           # whether or not using Sidebar.
-sidebar-about-description: " "
+sidebar-about-description: "失败总是贯穿始终"
 sidebar-avatar: /img/avatar.jpg
 
 

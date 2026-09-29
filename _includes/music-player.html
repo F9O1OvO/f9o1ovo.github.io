@@ -124,10 +124,16 @@
         $player.classList.toggle('playing', on);
     }
 
-    document.getElementById('mp-prev').onclick = function () { load(index - 1); play(); };
-    document.getElementById('mp-next').onclick = function () { load(index + 1); play(); };
+    function playSafe() {
+        var pending = play();
+        if (pending && pending.catch) pending.catch(function () {});
+        return pending;
+    }
+
+    document.getElementById('mp-prev').onclick = function () { load(index - 1); playSafe(); };
+    document.getElementById('mp-next').onclick = function () { load(index + 1); playSafe(); };
     document.getElementById('mp-fold').onclick = function () { $player.classList.toggle('folded'); };
-    $toggle.onclick = function () { audio.paused ? play() : audio.pause(); };
+    $toggle.onclick = function () { audio.paused ? playSafe() : audio.pause(); };
 
     $progress.onclick = function (e) {
         if (!audio.duration) return;
@@ -140,11 +146,17 @@
     audio.addEventListener('timeupdate', function () {
         if (audio.duration) $bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
     });
-    audio.addEventListener('ended', function () { load(index + 1); play(); });
+    audio.addEventListener('ended', function () { load(index + 1); playSafe(); });
+    var failedLoads = 0;
     audio.addEventListener('error', function () {
+        failedLoads += 1;
         console.warn('music: failed to load ' + songs[index].src);
-        if (songs.length > 1) { load(index + 1); play(); }
+        if (songs.length > 1 && failedLoads < songs.length) {
+            load(index + 1);
+            playSafe();
+        }
     });
+    audio.addEventListener('playing', function () { failedLoads = 0; });
 
     if (songs.length === 1) {
         audio.loop = true;
@@ -187,13 +199,17 @@
     if (Math.abs(audio.volume - initialVolume) > 0.01) $vol.style.display = 'none';
 
     $player.style.display = '';
+    document.body.classList.add('has-music-player');
     load(0);
 
-    var events = ['click', 'touchstart', 'keydown'];
+    var events = ['pointerdown'];
+    function isControl(el) {
+        return !!(el && el.closest && el.closest('input, textarea, select, button, label, [contenteditable="true"]'));
+    }
     function start(e) {
+        if ($player.contains(e.target) || isControl(e.target)) return;
         events.forEach(function (ev) { document.removeEventListener(ev, start, true); });
-        if ($player.contains(e.target)) return;
-        if (audio.paused) play();
+        if (audio.paused) playSafe();
     }
     events.forEach(function (ev) { document.addEventListener(ev, start, true); });
 
@@ -202,9 +218,7 @@
         if (!audio.paused) return;
         audio.preload = 'auto';
         // Browsers block autoplay with sound until the user interacts with the page.
-        play().then(function () {
-            events.forEach(function (ev) { document.removeEventListener(ev, start, true); });
-        }, function () {});
+        playSafe();
     }
     if (document.readyState === 'complete') autoplay();
     else window.addEventListener('load', autoplay);

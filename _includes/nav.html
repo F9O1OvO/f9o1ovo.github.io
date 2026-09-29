@@ -17,7 +17,7 @@
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="{{ site.baseurl }}/">Home</a>
+                        <a href="{{ site.baseurl }}/">首页</a>
                     </li>
                     {% for page in site.pages %}{% if page.title %}
                     <li>
@@ -48,9 +48,17 @@
     var $navbar = document.querySelector('#huxblog_navbar');
     var $collapse = document.querySelector('.navbar-collapse');
 
+    function isMobileNav() {
+        return window.innerWidth <= 767;
+    }
+
     var __HuxNav__ = {
         close: function(){
             $navbar.className = " ";
+            if (!isMobileNav()) {
+                $collapse.style.height = "";
+                return;
+            }
             // wait until animation end.
             setTimeout(function(){
                 // prevent frequently toggle
@@ -60,6 +68,7 @@
             },400)
         },
         open: function(){
+            if (!isMobileNav()) return;
             $collapse.style.height = "auto"
             $navbar.className += " in";
         }
@@ -86,8 +95,13 @@
      * Also, we use 'click' instead of 'touchstart' as compromise
      */
     document.addEventListener('click', function(e){
+        if (!isMobileNav()) return;
         if(e.target == $toggle) return;
-        if(e.target.className == 'icon-bar') return;
+        if(e.target.classList && e.target.classList.contains('icon-bar')) return;
         __HuxNav__.close();
+    })
+
+    window.addEventListener('resize', function () {
+        if (!isMobileNav()) __HuxNav__.close();
     })
 </script>
