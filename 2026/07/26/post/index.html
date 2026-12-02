@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="失败总是贯穿始终">
+    <meta name="keywords"  content="无">
+    <meta name="theme-color" content="#000000">
+    
+    <title>成为镜子本身 - F9O1's blog</title>
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/pwa/manifest.json">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <!-- Safari Webpage Icon    by-BY -->
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://f9o1ovo.github.io/2026/07/26/post/">
+    
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/hux-blog.min.css">
+
+    <!-- Pygments Github CSS -->
+    <link rel="stylesheet" href="/css/syntax.css">
+
+    <!-- Font Awesome 4.6.3 -->
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/css/site.css">
+
+    <script>
+        (function () {
+            if (localStorage.getItem('site-theme') === 'dark') {
+                document.documentElement.classList.add('dark-mode-pending');
+            }
+        })();
+    </script>
+
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- ga & ba script hoook -->
+    <script></script>
+</head>
+
+
+<!-- hack iOS CSS :active style -->
+<body ontouchstart="">
+
+    <!-- Navigation -->
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <div class="container-fluid">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">F9O1OvO</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">首页</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/tags/">标签</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/about/">关于</a>
+                    </li>
+                    
+                    <li>
+                        <a href="/harmonica/">三角洲口琴模拟器</a>
+                    </li>
+                    <li>
+                        <button type="button" class="site-icon-button" id="theme-toggle" title="切换深色模式" aria-label="切换深色模式">
+                            <i class="fa fa-moon-o"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- /.navbar-collapse -->
+    </div>
+    <!-- /.container -->
+</nav>
+<script>
+    // Drop Bootstarp low-performance Navbar
+    // Use customize navbar with high-quality material design animation
+    // in high-perf jank-free CSS3 implementation
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    function isMobileNav() {
+        return window.innerWidth <= 767;
+    }
+
+    var __HuxNav__ = {
+        close: function(){
+            $navbar.className = " ";
+            if (!isMobileNav()) {
+                $collapse.style.height = "";
+                return;
+            }
+            // wait until animation end.
+            setTimeout(function(){
+                // prevent frequently toggle
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        },
+        open: function(){
+            if (!isMobileNav()) return;
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+
+    // Bind Event
+    $toggle.addEventListener('click', function(e){
+        if ($navbar.className.indexOf('in') > 0) {
+            __HuxNav__.close()
+        }else{
+            __HuxNav__.open()
+        }
+    })
+
+    /**
+     * Since Fastclick is used to delegate 'touchstart' globally
+     * to hack 300ms delay in iOS by performing a fake 'click',
+     * Using 'e.stopPropagation' to stop 'touchstart' event from 
+     * $toggle/$collapse will break global delegation.
+     * 
+     * Instead, we use a 'e.target' filter to prevent handler
+     * added to document close HuxNav.  
+     *
+     * Also, we use 'click' instead of 'touchstart' as compromise
+     */
+    document.addEventListener('click', function(e){
+        if (!isMobileNav()) return;
+        if(e.target == $toggle) return;
+        if(e.target.classList && e.target.classList.contains('icon-bar')) return;
+        __HuxNav__.close();
+    })
+
+    window.addEventListener('resize', function () {
+        if (!isMobileNav()) __HuxNav__.close();
+    })
+</script>
+
+
+    <!-- Image to hack wechat -->
+<!-- <img src="/img/icon_wechat.png" width="0" height="0"> -->
+<!-- <img src="/img-post/资本家我草泥马.jpg" width="0" height="0"> -->
+
+<div id="reading-progress" aria-hidden="true"></div>
+
+<!-- Post Header -->
+<style type="text/css">
+    header.intro-header{
+        position: relative;
+        background-image: url('/img-post/资本家我草泥马.jpg')
+    }
+
+    header.intro-header .header-mask{
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background: rgba(0,0,0, 0.4);
+    }
+</style>
+<header class="intro-header" >
+    <div class="header-mask"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/#呓语" title="呓语">呓语</a>
+                        
+                    </div>
+                    <h1>成为镜子本身</h1>
+                    
+                    
+                    <h2 class="subheading">一些想说的</h2>
+                    
+                    
+                    <span class="meta">
+                        2026年7月26日
+                        · F9O1
+                        <span class="post-reading-meta">· 3983 字</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Post Content -->
+<article>
+    <div class="container">
+        <div class="row">
+
+    <!-- Post Container -->
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                <div class="post-card">
+                    <div class="post-body">
+                        <h1 id="前情提要">前情提要</h1>
+
+<p><img src="/img-post/2026726.png" alt="时间" />
+<img src="/img-post/叫我写博客.jpg" alt="时间" />
+<img src="/img-post/san值低一点.jpg" alt="时间" /></p>
+
+<p>现在是2026年7月26日凌晨4点28分，上一次发癫写点东西还是2024年12月30号，那一篇的名字是努力会有回报，可是我不够努力，而这一篇的名字暂时没有想好。分别对应着大学四年两个对我比较重要的节点，这篇文章早有意图，但是一直没有找到合适的机会完整的将他写出，5月26号拍毕业照前一天一个人坐在南亭民宿桌前的时候我考虑过，6月23号从小马智行离职一个人在万达的酒店发呆的时候我也考虑过，但最终还是选择放弃。</p>
+
+<p>而现在可能真的时候到了，正如上图所说，我打算等san值低一点的时候写。如果是真正熟悉我的人可能大概能发现，当我在互联网上水群发电的次数越多可能就代表着我的精神状态越差，这篇文章可能有很多到处的群u能看到，多多理解。其实掉san也并非本意，上周五被万恶的群u骗去了一个神秘窗口吃了神秘的擂椒拌饭之后一直养胃到现在（永雏塔菲.jpg），每天晚上睡觉都不断地惊醒，翻来覆去睡不着头疼欲裂的不断地审视过去的自己。今晚又一次的惊醒，也不知道是被哪位克系大神注视还是被蓝色大鸟诅咒了，在我选择思维最混乱的时候反而有最多的感慨与痛苦。</p>
+
+<p>废话已经说的足够多了，直接进入正题吧。</p>
+
+<h1 id="as-above-so-below">As Above, So Below</h1>
+
+<p>本节其实挺重要的，但是头太发昏，所以想写的留到以后吧，暂时用bg占位，以及欢迎关注，全网同id，以后不定期发点东西
+2025.5.7-2025.5.7       cvte（至今不知道什么具体工作岗位）
+2025.5.19-2025.8.23     TX元宝搜索部后台
+2025.12.23-2026.4.17    TX欢乐麻将游戏客户端
+2026.6.9-2026.6.23      小马智行高精地图开发
+2026.7.10-？            TX金铲铲之战游戏客户端</p>
+
+<p><img src="/img-post/bilibili.jpg" alt="时间" />
+<img src="/img-post/wx号.png" alt="时间" /></p>
+
+<h1 id="我应当我想要我是">我应当，我想要，我是</h1>
+<p>也可以叫做骆驼，狮子，小孩</p>
+
+<p>在正式开始之前可以先暂时将视角转向90年代初日本，随着经济泡沫的破灭，日本从高速狂奔的年代一头扎进了漫长黑夜。现在这段漫长的低迷被称为失落的30年。当经济开始下行，增长不断放缓，上升渠道不休的被掐断，伴之而来的就是努力失去了意义，在无休止的错路上奔跑似乎只是徒劳，从被迫平庸到接受平庸。
+而上升的渠道变成了一个个的符号，能做的似乎只能是不断地接受社会的规训，向着符号不断地靠拢，我应当成为这样的人，我应当走向这样的路，我应当完成这样的事业，我应当这样活着。</p>
+
+<p>很不幸的是，我以及绝大部分东亚青年一样，也是生活在这样的大环境里，被社会规训，从小到大接受的教育也往往都是好好读书，读一个好高中，上一个好大学，去一个好公司，找一个好伴侣，然后幸福美满的过一生。
+似乎所有美好的故事都是这样的，但是总有一个然而，这个然而发生在了我高中的时候，具体原因不细讲。总之我选择了抵抗，我几乎放弃了社交，几乎放弃了读书，放弃了一切有意义的事情，每天剩下的似乎只有煎熬，这段期间陪伴我的只有小说和音乐，直到最后的高三才勉强浑浑噩噩的稍微学习。最后也是经典结局，东亚高考伤痛……我最终也没去到自己想去的那所大学……</p>
+
+<p>在高考完的暑假的时候，有人问过我一个问题，”你到底想成为什么样的人？”，当时我很轻易地就回答了我想成为一个牛逼的人。随之开始了长达3年的漫长赎罪，我又一次走到了这条被推着走的道路。我需要做题，我必须要进队，我需要做题，我必须要比赛出成绩，我需要做题，我必须要为打铁赎罪，我需要做题，我必须要找到工作。这两年的时间好像我不再追求自我，而是又变成了社会希望变成的样子。这两年身体素质被我玩的一团糟，心理问题也频发，做到赛场上我甚至没法集中自己所有的注意力到题上，每天都感觉浑身抽痛。</p>
+
+<p>直到2025.5.19 以做题区的身份，以腾讯csig元宝搜索部垂搜后台实习生黄博的身份进入了职场，我进入了这个曾经梦寐以求的公司，我似乎完成了我爸妈，朋友，亲戚，老师对我的期望，我似乎再一次有了能够直起腰说话的机会，我一度以为这会是一个好的开始，这会是对我3年以来最好的奖赏，我曾经这样以为。然后这三个月的时光让我改变了这一切，我感觉到的是无比的压抑痛苦，我不知道我做的一切工作有什么意义，我干的所有工作似乎也不能带来什么改变，我的存在似乎只是一个螺丝钉，一个可有可无的传声筒，我的创造力在丢失，我感觉自己被异化，我不甘心也不接受把青春浪费在这里，我开始厌恶这一切，厌恶这家公司，也厌恶我自己。</p>
+
+<p>于是自然而然地，我选择了离开。这个决定并不轻易，很多人都劝过我，对我曾经表达过期望的人都开始反对，我的爸妈，朋友，亲戚邻居老师，他们似乎都是为了我好，让我再坚持一下，是我太过偏激，太过自我。但是如果我的经历与感受的一切代表着出人头地的话，那么我接受我的平庸，于是在8.23的那天，第一次也是唯一一次在太阳没有落山的前提下，我走出了腾大。</p>
+
+<p><img src="/img-post/第一次离职.jpg" alt="时间" /></p>
+
+<p>我开始寻找新的工作，我也开始思考我想要的是什么，只能说这个世界真的很奇妙，在随后的几个月内，事情的发展都超出了我的预料，秋招offer打了个牌，转了方向去欢乐麻将干了4个月游戏客户端，又去小马智行干了两周高精地图开发，最后又跌跌撞撞回到了这里。如果25年8月的反抗是一个豪赌的话那么我赌对了一切，找到了想要去做的事情，哪个男孩子小时候会没有一个游戏梦呢。</p>
+
+<p>至于未来，当我在这里把想做的事都做完了，也许会告别腾讯了，这里大概率会作为我互联网的第一站也是最后一站，可能去创业，可能去深造，或者是回家找点爱好养老了，谁知道呢。这三个月的经历比起叫做创伤我更愿意称之为机遇，在痛苦中我终于被迫的开始思考我想要的到底是什么，而存在主义困境落到我的头上的时候，我拥有了选择的权力，可以选择自己真正想要去做的事情，这样也挺好。</p>
+
+<h1 id="骑象人">骑象人</h1>
+
+<p>人类的心理有一半正如一头桀骜不驯的大象，而另一半则是像是一个理智的骑象人。</p>
+
+<p>讲一个笑话，绩优主义下的获胜者才有权力去抨击与鄙视绩优主义，而绩优主义下的失败者的抨击似乎都是对自己的失败找借口。我一直厌恶着绩优主义，却也是在成为所谓绩优主义的获胜者的前提下，才慢慢做到和自己的和解，才能慢慢真正直视自己的不足。坦白来说，我是个很奇怪的人，构成我的性格乃至人格底色的是过于感性导致的压抑与痛苦，与之伴随的就是偏激与敏感。过高的共情能力以及过于脆弱的内心，我容易被周围的人推着走却在被推着走的同时无比痛苦。</p>
+
+<p>看到成功的人会本能的嫉妒，为什么他可以做到，遇到挫折会本能的抱怨，似乎这样就不会是我自己的问题，当看到其他人在努力我会徒留焦虑，却又开始不休的刷起了手机。</p>
+
+<p>但哪怕在这样的前提下，我仍旧可以自豪的说，迄今为止21年的人生我对得起我身边的所有人，不管是陌生人还是亲朋好友。从小到大对于老师我是好学生，对于学弟学妹我是有问就答的好师兄，对于亲戚邻居我一直是他们眼中别人家懂事的孩子，对于爸妈我的成就也足以让他们欣慰。我没有要求过什么回报，我只是尽可能地把自己缩在龟壳里尽力向他们表现出最好，不要”向外爆发”。</p>
+
+<p>曾经我有两个无话不谈的朋友，其中一个在一天一起回家的路上没走稳摔了一跤，本以为是小事，事情却以我想不到的方式发展，直到六个月后我看到了一个新的骨灰盒和牌位在他家摆着，另外一个在某个周六的下午，在游乐园门口遭遇了一场严重的车祸，然后再也没有见过他。于是我开始厌恶社交，封闭我的内心，和很多认识的人不再告别，不再和别人说我的真心话，也许是我太过倒霉害了这些朋友。可能很多人好奇为什么我的线上线下不是一个人，也许这就是原因，我可以稍微强硬的远离网络上的朋友。</p>
+
+<p>在过去的若干年乃至以十年为单位的期间，扮演一个骑象人似乎才是生活的常态。我需要克制自己的情绪，很多人说时间是一副良药，但在我自我和解的过程中似乎并不如此。
+这里先引入一个友链<a href="https://blog.u2x1.work/diary/time-heals">U2X1大作：时间会修复一切，前提是你相信时间</a>。
+时间会修复一切，前提是你相信时间。可能也许是吧，也许真的是我太过自我，太过愤世嫉俗，时至今日我依旧无法忍受很多事情。也可能是我太过偏执，依旧会向往着幻想出来的理想国。我可能没法做到修复一切，但是如果是真的有可能呢，比起冷漠的时间我更相信自己，过去的经历告诉我极端的情绪会催生极端的力量。</p>
+
+<p>情绪并不是问题，失控才是问题。和我之前说的一样，和传统的理工科男可能不同的是，我的思维并不具有很完备的逻辑性，不管做什么事情我更多靠的是感觉，接触事务也更多是靠着感性来摸索，这也导致了一个很严重的问题，如何控制自己的情绪。其实过去有两段时间我的精神状态极差，第一次是2024.6-2024-12，最后的退役冲刺，那段时间精神压力激增，身体出现的不良状况也越来越多，但是我的思维跳跃度也越来越快，结果在比赛时全线失控，无法集中注意力，当思维跳跃到了正确的题目解法也没办法将其实现，所以我铁了，我愿赌服输。第二次是在腾讯逃离的那段时间，其实也有那段时间由于在家的缘故，我能够较好地把握住自己的情绪，虽然还是一样的痛苦，但是起码我终于学会了给我的本能套上枷锁，什么时候发泄什么时候将大象拴在房子里。</p>
+
+<p>坦白来说，其实从纯理性的角度来说，回看我自己的生活我似乎并不该有什么不满，不管是从出生，选择还是别的，我的条件可能比绝大部分人都要号，说的一切也都感觉就像是高高在上的无病呻吟，但人可能就是这么奇怪的生物，我可能是奇怪的生物里面也算是比较奇怪的一个，所以就这样吧。</p>
+
+<h1 id="水银年华">水银年华</h1>
+
+<p>其实没什么想说的了，在过去的几年内我真的尽力了，我尽了自己所有的力气尽量走出了我能看到的最好的也最适合我的路，至于很多没有能做到的事我表示很遗憾，但我真的尽力了。</p>
+
+<p>以及做人真的好累，下辈子不做了。</p>
+
+<p>哦对了，在这里补一个罪该万死骗我打acm的人的退役贴 <a href="https://zhuanlan.zhihu.com/p/441237571">沸水 , Devour堂堂退役</a>，是他把我拖进了这个我依旧喜欢与厌恶的事。</p>
+
+<p>登山可能真的很好玩，可是登山朝圣的不止有人，也有区.作为区，我真诚的羡慕嫉妒与诅咒着他们。</p>
+
+                    </div>
+
+                    <div class="post-signature">
+                        
+                        <img class="post-signature-avatar" src="/img/avatar.jpg" alt="F9O1">
+                        
+                        <div class="post-signature-body">
+                            <div class="post-signature-name">F9O1</div>
+                            <p class="post-signature-desc">失败总是贯穿始终</p>
+                            
+                            <div class="tags post-signature-tags">
+                                
+                                <a href="/tags/#呓语" title="呓语">呓语</a>
+                                
+                            </div>
+                            
+                        </div>
+                        <button type="button" class="post-copy-link" data-link="https://f9o1ovo.github.io/2026/07/26/post/">
+                            <i class="fa fa-link"></i> 复制链接
+                        </button>
+                    </div>
+                </div>
+
+                
+                
+                <nav class="post-nav">
+                    
+                    <a class="post-nav-item post-nav-prev" href="/2024/12/31/retirement_post/">
+                        <span class="post-nav-label"><i class="fa fa-angle-left"></i> 上一篇</span>
+                        <span class="post-nav-title">努力会有回报,可是我不够努力</span>
+                    </a>
+                    
+                    
+                    <a class="post-nav-item post-nav-next" href="/2026/09/12/post/">
+                        <span class="post-nav-label">下一篇 <i class="fa fa-angle-right"></i></span>
+                        <span class="post-nav-title">生日博客</span>
+                    </a>
+                    
+                </nav>
+                
+
+                
+                
+                
+                    
+                        
+                            
+                        
+                    
+                
+                    
+                        
+                            
+                        
+                    
+                
+                    
+                
+                    
+                        
+                            
+                        
+                    
+                
+
+                
+                <section class="post-related">
+                    <div class="section-title">最近更新</div>
+                    <div class="related-grid">
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                            
+                            
+                            <a class="related-item" href="/2026/09/23/post/">
+                                
+                                <img class="related-cover" src="/img-post/超时空辉夜姬.jpg" alt="爱，死亡与机器人 的封面" loading="lazy">
+                                
+                                <span class="related-title">爱，死亡与机器人</span>
+                                <span class="related-date">2026年9月23日</span>
+                            </a>
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                            
+                            
+                            <a class="related-item" href="/2026/09/12/post/">
+                                
+                                <img class="related-cover" src="/img-post/哈基米.jpg" alt="生日博客 的封面" loading="lazy">
+                                
+                                <span class="related-title">生日博客</span>
+                                <span class="related-date">2026年9月12日</span>
+                            </a>
+                        
+                            
+                            
+                            
+                            
+                            
+                            
+                                
+                            
+                            
+                            
+                            <a class="related-item" href="/2024/12/31/retirement_post/">
+                                
+                                <img class="related-cover" src="/img-post/微信图片_20241231170717.jpg" alt="努力会有回报,可是我不够努力 的封面" loading="lazy">
+                                
+                                <span class="related-title">努力会有回报,可是我不够努力</span>
+                                <span class="related-date">2024年12月31日</span>
+                            </a>
+                        
+                    </div>
+                </section>
+
+                <div class="post-card comments-card">
+                    
+<link rel="stylesheet" href="/js/waline/waline.css">
+<style>
+    #waline {
+        margin-top: 48px;
+        --waline-font-size: 20px;
+        --waline-theme-color: #0085a1;
+        --waline-active-color: #00a7c9;
+        --waline-avatar-size: 4rem;
+    }
+    #waline .wl-panel {
+        border-radius: 8px;
+    }
+    #waline .wl-editor {
+        min-height: 8em;
+        font-size: 18px;
+        line-height: 1.8;
+    }
+    #waline .wl-meta-head,
+    #waline .wl-meta-head input,
+    #waline .wl-btn {
+        font-size: 16px;
+    }
+    #waline .wl-content {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+    #waline .wl-head,
+    #waline .wl-meta {
+        font-size: 16px;
+    }
+    @media (max-width: 767px) {
+        #waline {
+            --waline-font-size: 17px;
+            --waline-avatar-size: 3.25rem;
+        }
+        #waline .wl-editor,
+        #waline .wl-content {
+            font-size: 17px;
+        }
+    }
+</style>
+<div id="waline"></div>
+<script src="/js/waline/waline.umd.js"></script>
+<script>
+    Waline.init({
+        el: '#waline',
+        serverURL: "https://walinetest-f9o1ovo.vercel.app",
+        lang: 'zh-CN',
+        // Comment without an account; every field below is optional, blank nickname shows as 匿名.
+        login: 'disable',
+        meta: ['nick', 'mail', 'link'],
+        requiredMeta: [],
+        locale: {
+            nick: '昵称',
+            mail: '邮箱',
+            link: '网址',
+            optional: '选填',
+            placeholder: '无需登录即可评论。昵称可以不填，不填就是匿名；邮箱只用来接收回复提醒，不会公开。',
+            sofa: '还没有评论，来抢沙发吧！',
+            submit: '发表',
+            comment: '评论',
+            reply: '回复',
+            cancelReply: '取消回复',
+            like: '赞',
+            cancelLike: '取消赞',
+            refresh: '刷新',
+            more: '加载更多…',
+            preview: '预览',
+            emoji: '表情',
+            uploading: '上传中…',
+            login: '登录',
+            logout: '退出登录',
+            admin: '管理员',
+            anonymous: '匿名',
+            seconds: '秒前',
+            minutes: '分钟前',
+            hours: '小时前',
+            days: '天前',
+            now: '刚刚'
+        },
+        // Waline's default emoji / GIF sources (unpkg, Giphy) are slow or blocked in mainland China.
+        emoji: ['https://registry.npmmirror.com/@waline/emojis/1.4.0/files/weibo'],
+        search: false,
+        imageUploader: false,
+        pageSize: 10
+    });
+</script>
+
+
+                </div>
+
+            </div>  
+
+    <!-- Side Catalog Container -->
+        
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <button type="button" class="catalog-toggle">目录</button>
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+        
+
+    <!-- Sidebar Container -->
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                <hr class="hidden-sm hidden-xs">
+
+                <div class="row sidebar-columns">
+                    <!-- Featured Tags -->
+                    
+                    <section class="col-md-4">
+                        <h5><a href="/tags/">标签</a></h5>
+                        <div class="tags">
+                            
+                                
+                                    <a href="/tags/#拾光" title="拾光" rel="2">
+                                        拾光
+                                    </a>
+                                
+                            
+                                
+                                    <a href="/tags/#呓语" title="呓语" rel="1">
+                                        呓语
+                                    </a>
+                                
+                            
+                                
+                                    <a href="/tags/#寓言" title="寓言" rel="1">
+                                        寓言
+                                    </a>
+                                
+                            
+                        </div>
+                    </section>
+                    
+
+                    <!-- Recent Posts -->
+                    <section class="col-md-4">
+                        <h5><a href="/">最近</a></h5>
+                        <ul class="sidebar-recent">
+                            
+                            <li>
+                                <a href="/2026/09/23/post/">爱，死亡与机器人</a>
+                                <span class="sidebar-recent-date">2026-09-23</span>
+                            </li>
+                            
+                            <li>
+                                <a href="/2026/09/12/post/">生日博客</a>
+                                <span class="sidebar-recent-date">2026-09-12</span>
+                            </li>
+                            
+                            <li>
+                                <a href="/2026/07/26/post/">成为镜子本身</a>
+                                <span class="sidebar-recent-date">2026-07-26</span>
+                            </li>
+                            
+                            <li>
+                                <a href="/2024/12/31/retirement_post/">努力会有回报,可是我不够努力</a>
+                                <span class="sidebar-recent-date">2024-12-31</span>
+                            </li>
+                            
+                        </ul>
+                    </section>
+
+                    <!-- Site Stats -->
+                    <section class="col-md-4">
+                        <h5>统计</h5>
+                        
+                        
+                        <ul class="sidebar-stats">
+                            <li><strong>4</strong> 篇文章</li>
+                            <li><strong>3</strong> 个标签</li>
+                            <li><strong>21k</strong> 字</li>
+                        </ul>
+                    </section>
+                </div>
+
+                <!-- Friends Blog -->
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+<!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
+<script>
+    async("//cdnjs.cloudflare.com/ajax/libs/anchor-js/1.1.1/anchor.min.js",function(){
+        // BY Fix:去除标题前的‘#’ issues:<https://github.com/qiubaiying/qiubaiying.github.io/issues/137>
+        // anchors.options = {
+        //   visible: 'always',
+        //   placement: 'right',
+        //   icon: '#'
+        // };
+        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5').remove('#waline h1, #waline h2, #waline h3, #waline h4, #waline h5, #waline h6');
+    })
+</script>
+<style>
+    /* place left on bigger screen */
+    @media all and (min-width: 800px) {
+        .anchorjs-link{
+            position: absolute;
+            left: -0.75em;
+            font-size: 1.1em;
+            margin-top : -0.1em;
+        }
+    }
+</style>
+
+
+    
+
+    <!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+                    <!-- add jianshu add target = "_blank" to <a> by BY -->
+                    
+                    
+
+                    <!-- add Weibo, Zhihu by Hux, add target = "_blank" to <a> by Hux -->
+                    
+                    
+
+
+                    
+                    
+                    <li>
+                        <a target="_blank" href="https://github.com/F9O1OvO">
+                            <span class="fa-stack fa-lg">
+                                <i class="fa fa-circle fa-stack-2x"></i>
+                                <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                </ul>
+                <p class="copyright text-muted">
+                    Copyright &copy; F9O1OvO 2026
+                    <br>
+                    <a href="https://github.com/F9O1OvO/f9o1ovo.github.io">主题与源码</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button type="button" class="site-icon-button site-scroll-top" id="site-scroll-top" title="回到顶部" aria-label="回到顶部">
+    <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- jQuery -->
+<script src="/js/jquery.min.js"></script>
+
+<!-- Bootstrap Core JavaScript -->
+<script src="/js/bootstrap.min.js"></script>
+
+<!-- Custom Theme JavaScript -->
+<script src="/js/hux-blog.min.js"></script>
+<script src="/js/site.js"></script>
+
+<!-- Service Worker -->
+
+<script type="text/javascript">
+    if(navigator.serviceWorker){
+        // For security reasons, a service worker can only control the pages that are in the same directory level or below it. That's why we put sw.js at ROOT level.
+        navigator.serviceWorker
+            .register('/sw.js')
+            .then((registration) => {console.log('Service Worker Registered. ', registration)})
+            .catch((error) => {console.log('ServiceWorker registration failed: ', error)})
+    }
+</script>
+
+
+
+<!-- async load function -->
+<script>
+    function async(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+<!-- 
+     Because of the native support for backtick-style fenced code blocks 
+     right within the Markdown is landed in Github Pages, 
+     From V1.6, There is no need for Highlight.js, 
+     so Huxblog drops it officially.
+
+     - https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0  
+     - https://help.github.com/articles/creating-and-highlighting-code-blocks/ 
+     - https://github.com/jneen/rouge/wiki/list-of-supported-languages-and-lexers   
+-->
+<!--
+    <script>
+        async("http://cdn.bootcss.com/highlight.js/8.6/highlight.min.js", function(){
+            hljs.initHighlightingOnLoad();
+        })
+    </script>
+    <link href="http://cdn.bootcss.com/highlight.js/8.6/styles/github.min.css" rel="stylesheet">
+-->
+
+
+<!-- jquery.tagcloud.js -->
+<script>
+    // only load tagcloud.js in tag.html
+    if($('#tag_cloud').length !== 0){
+        async('/js/jquery.tagcloud.js',function(){
+            $.fn.tagcloud.defaults = {
+                size: {start: 14, end: 14, unit: 'px'}
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+<!-- Google Analytics -->
+
+
+
+<!-- Baidu Tongji -->
+
+
+
+
+<!-- Side Catalog -->
+
+<script type="text/javascript">
+    function generateCatalog (selector) {
+        var P = $('div.post-body'),a,n,t,l,i,c;
+        a = P.find('h1,h2,h3,h4,h5,h6');
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#"+$(this).prop('id');
+            t = $(this).clone().find('.anchorjs-link').remove().end().text().replace(/\s+/g, ' ').trim();
+            if (!t) return;
+            c = $('<a href="'+i+'" rel="nofollow">'+t+'</a>');
+            l = $('<li class="'+n+'_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;    
+    }
+
+    generateCatalog(".catalog-body");
+
+    // toggle side catalog
+    $(".catalog-toggle").click((function(e){
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    /*
+     * Doc: https://github.com/davist11/jQuery-One-Page-Nav
+     * Fork by Hux to support padding
+     */
+    async("/js/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+
+<!-- Image to hack wechat -->
+<img src="/img/apple-touch-icon.png" width="0" height="0" />
+<!-- Migrate from head to bottom, no longer block render and still work -->
+
+</body>
+
+</html>

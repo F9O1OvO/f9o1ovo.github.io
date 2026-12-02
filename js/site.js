@@ -79,13 +79,20 @@
     var copyButton = document.querySelector('.post-copy-link');
     if (copyButton) {
         var copyLabel = copyButton.innerHTML;
-        var copyTimer;
+        var copyTimer = 0;
+        var copySeq = 0;
         copyButton.addEventListener('click', function () {
             var link = copyButton.getAttribute('data-link') || window.location.href;
+            var seq = ++copySeq;
+            clearTimeout(copyTimer);
             var done = function () {
+                if (seq !== copySeq) return;
                 copyButton.innerHTML = '<i class="fa fa-check"></i> 已复制';
                 clearTimeout(copyTimer);
-                copyTimer = setTimeout(function () { copyButton.innerHTML = copyLabel; }, 1800);
+                copyTimer = setTimeout(function () {
+                    if (seq !== copySeq) return;
+                    copyButton.innerHTML = copyLabel;
+                }, 1800);
             };
             var fallback = function () {
                 var helper = document.createElement('textarea');
